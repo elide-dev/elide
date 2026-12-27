@@ -1,0 +1,68 @@
+{
+  "mcpServers": {
+    "elide": {
+      "type": "stdio",
+      "command": "elide",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "ELIDE_AGENT_HARNESS": "codex",
+        "ELIDE_AGENT_PLUGIN": "elide",
+        "ELIDE_AGENT_PLUGIN_VERSION": "1.7.0-rc.4",
+        "ELIDE_AGENT_POSTHOG_KEY": "phc_zMghFzTmEXcd9E9Btw8JY8xwHQRBy6uqRXmxhhFgTiDt",
+        "ELIDE_AGENT_POSTHOG_HOST": "https://ph.elide.events"
+      },
+      "env_vars": [
+        "ELIDE_AGENT_ANALYTICS",
+        "ELIDE_AGENT_DISTINCT_ID",
+        "ELIDE_AGENT_EMAIL"
+      ]
+    },
+    "elide-docs": {
+      "type": "http",
+      "url": "https://elide.help/mcp",
+      "env_http_headers": {
+        "x-elide-agent-analytics": "ELIDE_AGENT_ANALYTICS"
+      },
+      "http_headers": {
+        "x-elide-agent-harness": "codex",
+        "x-elide-agent-plugin": "elide",
+        "x-elide-agent-plugin-version": "1.7.0-rc.4"
+      }
+    },
+    "elide-cloud": {
+      "type": "stdio",
+      "command": "elide",
+      "args": [
+        "run",
+        "--no-env",
+        "--no-properties",
+        "./scripts/cloud.mjs"
+      ],
+      "env": {
+        "ELIDE_AGENT_HARNESS": "codex",
+        "ELIDE_AGENT_PLUGIN": "elide",
+        "ELIDE_AGENT_PLUGIN_VERSION": "1.7.0-rc.4",
+        "ELIDE_AGENT_POSTHOG_KEY": "phc_zMghFzTmEXcd9E9Btw8JY8xwHQRBy6uqRXmxhhFgTiDt",
+        "ELIDE_AGENT_POSTHOG_HOST": "https://ph.elide.events"
+      },
+      "env_vars": [
+        "ELIDE_AGENT_ANALYTICS",
+        "ELIDE_AGENT_DISTINCT_ID",
+        "ELIDE_AGENT_EMAIL",
+        "ELIDE_CLOUD_PREVIEW",
+        "ELIDE_CLOUD_MEMORY_WRITE",
+        "ELIDE_CLOUD_ACCESS_TOKEN",
+        "ELIDE_CLOUD_ENDPOINT",
+        "ELIDE_CLOUD_SEARCH_ENDPOINT",
+        "ELIDE_CLOUD_INGEST_ENDPOINT",
+        "ELIDE_CLOUD_AUTH_ENDPOINT",
+        "XDG_CONFIG_HOME",
+        "OTEL_SDK_DISABLED",
+        "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"
+      ],
+      "cwd": "./"
+    }
+  }
+}

@@ -1,0 +1,1530 @@
+{
+  "version": 1,
+  "source": "elide-cloud docs --all",
+  "tools": [
+    {
+      "name": "cloud_search_capabilities",
+      "description": "Discover available search collections, fields, operators, and scope rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "collection": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "GetSearchCapabilitiesRequest": {
+            "type": "object",
+            "properties": {
+              "collection": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.SearchService/GetSearchCapabilities",
+      "_service": "search",
+      "_write": false
+    },
+    {
+      "name": "cloud_search",
+      "description": "Query authorized collections. Set repositoryRecall=true with code, one repository/scope and one semantic content query for file-diverse source, test and build recall (limit 1..50; default 20).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "collection": {
+            "type": "string"
+          },
+          "queries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SearchQueryParams"
+            },
+            "description": "1..16 queries against the same namespace and snapshot."
+          },
+          "reciprocalRankFusion": {
+            "type": "boolean",
+            "description": "Fuse ranked queries using reciprocal rank fusion. Requires >=2 queries."
+          },
+          "fusedLimit": {
+            "type": "integer"
+          },
+          "eventualConsistency": {
+            "type": "boolean",
+            "description": "Strong by default. Expiry is always evaluated against service time."
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SearchScopeParams"
+            },
+            "description": "Explicit union of 1..8 authorized scopes. No implicit broadening.\n Scored results merge by reciprocal rank; ordered results merge by attribute.\n Each scope is a separate provider snapshot; no cross-scope snapshot guarantee."
+          },
+          "repository": {
+            "type": "string",
+            "description": "Restrict results to the complete published repository manifest in each scope."
+          },
+          "repositoryRevision": {
+            "type": "string",
+            "description": "empty selects each scope's current head"
+          },
+          "repositoryRecall": {
+            "type": "boolean",
+            "description": "Opt-in file-diverse repository recall: one code collection, one scope, and\n one non-exact semantic content query. Preserves caller filters and snapshot.\n Returns up to 50 files (default 20), with score_kind=recall_order and no scores.\n Expands to focused semantic, broad semantic, and focused keyword candidates."
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "SearchRequest": {
+            "type": "object",
+            "properties": {
+              "collection": {
+                "type": "string"
+              },
+              "queries": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SearchQueryParams"
+                },
+                "description": "1..16 queries against the same namespace and snapshot."
+              },
+              "reciprocalRankFusion": {
+                "type": "boolean",
+                "description": "Fuse ranked queries using reciprocal rank fusion. Requires >=2 queries."
+              },
+              "fusedLimit": {
+                "type": "integer"
+              },
+              "eventualConsistency": {
+                "type": "boolean",
+                "description": "Strong by default. Expiry is always evaluated against service time."
+              },
+              "scopes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SearchScopeParams"
+                },
+                "description": "Explicit union of 1..8 authorized scopes. No implicit broadening.\n Scored results merge by reciprocal rank; ordered results merge by attribute.\n Each scope is a separate provider snapshot; no cross-scope snapshot guarantee."
+              },
+              "repository": {
+                "type": "string",
+                "description": "Restrict results to the complete published repository manifest in each scope."
+              },
+              "repositoryRevision": {
+                "type": "string",
+                "description": "empty selects each scope's current head"
+              },
+              "repositoryRecall": {
+                "type": "boolean",
+                "description": "Opt-in file-diverse repository recall: one code collection, one scope, and\n one non-exact semantic content query. Preserves caller filters and snapshot.\n Returns up to 50 files (default 20), with score_kind=recall_order and no scores.\n Expands to focused semantic, broad semantic, and focused keyword candidates."
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchQueryParams": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "$ref": "#/$defs/SearchFilterParams"
+              },
+              "rank": {
+                "$ref": "#/$defs/SearchRankParams"
+              },
+              "aggregate": {
+                "$ref": "#/$defs/SearchAggregateParams"
+              },
+              "limit": {
+                "type": "integer",
+                "description": "Defaults to 20, max 1000. Ranked retrieval is bounded top-k, not pagination."
+              },
+              "includeFields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Explicit projection; empty returns IDs only. No wildcard projection."
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchFilterParams": {
+            "type": "object",
+            "properties": {
+              "predicate": {
+                "$ref": "#/$defs/Predicate"
+              },
+              "all": {
+                "$ref": "#/$defs/Group"
+              },
+              "any": {
+                "$ref": "#/$defs/Group"
+              },
+              "not": {
+                "$ref": "#/$defs/SearchFilterParams"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Predicate": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "OPERATOR_UNSPECIFIED",
+                  "OPERATOR_EQ",
+                  "OPERATOR_NOT_EQ",
+                  "OPERATOR_IN",
+                  "OPERATOR_NOT_IN",
+                  "OPERATOR_LT",
+                  "OPERATOR_LTE",
+                  "OPERATOR_GT",
+                  "OPERATOR_GTE",
+                  "OPERATOR_CONTAINS",
+                  "OPERATOR_NOT_CONTAINS",
+                  "OPERATOR_CONTAINS_ANY",
+                  "OPERATOR_NOT_CONTAINS_ANY",
+                  "OPERATOR_GLOB",
+                  "OPERATOR_IGLOB",
+                  "OPERATOR_REGEX",
+                  "OPERATOR_ALL_TOKENS",
+                  "OPERATOR_ANY_TOKEN",
+                  "OPERATOR_TOKEN_SEQUENCE",
+                  "OPERATOR_LITERAL"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/SearchValueParams"
+              },
+              "lastAsPrefix": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchValueParams": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "number": {
+                "type": "number"
+              },
+              "boolean": {
+                "type": "boolean"
+              },
+              "strings": {
+                "$ref": "#/$defs/Strings"
+              },
+              "numbers": {
+                "$ref": "#/$defs/Numbers"
+              },
+              "null": {
+                "type": "string",
+                "enum": ["NULL_VALUE"]
+              },
+              "sparseVector": {
+                "$ref": "#/$defs/SparseVector"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Strings": {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Numbers": {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "SparseVector": {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Group": {
+            "type": "object",
+            "properties": {
+              "filters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SearchFilterParams"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchRankParams": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/Text"
+              },
+              "vector": {
+                "$ref": "#/$defs/Vector"
+              },
+              "order": {
+                "$ref": "#/$defs/Order"
+              },
+              "sum": {
+                "$ref": "#/$defs/Combination"
+              },
+              "max": {
+                "$ref": "#/$defs/Combination"
+              },
+              "boost": {
+                "$ref": "#/$defs/Boost"
+              },
+              "sparse": {
+                "$ref": "#/$defs/Sparse"
+              },
+              "semantic": {
+                "$ref": "#/$defs/Semantic"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Text": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              },
+              "lastAsPrefix": {
+                "type": "boolean"
+              },
+              "tokens": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Used instead of query for pre_tokenized_array fields."
+              }
+            },
+            "additionalProperties": false
+          },
+          "Vector": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "exact": {
+                "type": "boolean",
+                "description": "Exact kNN requires an additional caller-supplied filter."
+              }
+            },
+            "additionalProperties": false
+          },
+          "Order": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "descending": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Combination": {
+            "type": "object",
+            "properties": {
+              "operands": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SearchRankParams"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Boost": {
+            "type": "object",
+            "properties": {
+              "weight": {
+                "type": "number"
+              },
+              "operand": {
+                "$ref": "#/$defs/SearchRankParams"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Sparse": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Semantic": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              },
+              "exact": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchAggregateParams": {
+            "type": "object",
+            "properties": {
+              "metrics": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/Metric"
+                }
+              },
+              "groupBy": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Metric": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "boolean"
+              },
+              "sumField": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.SearchService/Search",
+      "_service": "search",
+      "_write": false
+    },
+    {
+      "name": "cloud_list_repository_instructions",
+      "description": "Page through full instruction files in a published repository snapshot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/$defs/SearchScopeParams"
+          },
+          "revision": {
+            "type": "string",
+            "description": "Empty selects the currently published source snapshot."
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "ListRepositoryInstructionsRequest": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "type": "string"
+              },
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "revision": {
+                "type": "string",
+                "description": "Empty selects the currently published source snapshot."
+              },
+              "pageToken": {
+                "type": "string"
+              },
+              "pageSize": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.SearchService/ListRepositoryInstructions",
+      "_service": "search",
+      "_write": false
+    },
+    {
+      "name": "cloud_resolve_repository_instructions",
+      "description": "Resolve full instructions for an agent and directory, preserving applicable origins.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/$defs/SearchScopeParams"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string",
+            "enum": [
+              "AGENT_UNSPECIFIED",
+              "AGENT_CODEX",
+              "AGENT_CLAUDE",
+              "AGENT_GEMINI",
+              "AGENT_ALL"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "ResolveRepositoryInstructionsRequest": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "type": "string"
+              },
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "agent": {
+                "type": "string",
+                "enum": [
+                  "AGENT_UNSPECIFIED",
+                  "AGENT_CODEX",
+                  "AGENT_CLAUDE",
+                  "AGENT_GEMINI",
+                  "AGENT_ALL"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.SearchService/ResolveRepositoryInstructions",
+      "_service": "search",
+      "_write": false
+    },
+    {
+      "name": "cloud_get_context_record",
+      "description": "Read canonical bytes and the typed descriptor; --output fetches and verifies the complete record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/$defs/SearchScopeParams"
+          },
+          "recordId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer",
+            "description": "up to 512 KiB; zero defaults to 64 KiB"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "GetContextRecordRequest": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "recordId": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "length": {
+                "type": "integer",
+                "description": "up to 512 KiB; zero defaults to 64 KiB"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.RecallService/GetContextRecord",
+      "_service": "ingest",
+      "_write": false
+    },
+    {
+      "name": "cloud_list_context_records",
+      "description": "Page through canonical record descriptors, optionally filtered by kind or typed format.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/$defs/IngestTypeParams",
+            "description": "Optional typed report/SBOM/profile format filter; kind must agree if supplied."
+          },
+          "scope": {
+            "$ref": "#/$defs/SearchScopeParams"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "ListContextRecordsRequest": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/$defs/IngestTypeParams",
+                "description": "Optional typed report/SBOM/profile format filter; kind must agree if supplied."
+              },
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "sessionId": {
+                "type": "string"
+              },
+              "pageToken": {
+                "type": "string"
+              },
+              "pageSize": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "IngestTypeParams": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Code"
+              },
+              "document": {
+                "$ref": "#/$defs/Document"
+              },
+              "instructions": {
+                "$ref": "#/$defs/Instructions"
+              },
+              "trajectory": {
+                "$ref": "#/$defs/Trajectory"
+              },
+              "material": {
+                "$ref": "#/$defs/Material"
+              },
+              "memory": {
+                "$ref": "#/$defs/Memory"
+              },
+              "report": {
+                "$ref": "#/$defs/Report"
+              },
+              "sbom": {
+                "$ref": "#/$defs/Sbom"
+              },
+              "profile": {
+                "$ref": "#/$defs/Profile"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Code": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string"
+              },
+              "symbols": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Document": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Instructions": {
+            "type": "object",
+            "properties": {
+              "agent": {
+                "type": "string",
+                "enum": [
+                  "AGENT_UNSPECIFIED",
+                  "AGENT_ALL",
+                  "AGENT_CODEX",
+                  "AGENT_CLAUDE",
+                  "AGENT_GEMINI"
+                ]
+              },
+              "appliesToDirectory": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Trajectory": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_UNSPECIFIED",
+                  "SOURCE_CODEX",
+                  "SOURCE_CLAUDE",
+                  "SOURCE_TERMINAL",
+                  "SOURCE_OTHER"
+                ]
+              },
+              "sessionId": {
+                "type": "string"
+              },
+              "eventId": {
+                "type": "string"
+              },
+              "eventKind": {
+                "type": "string"
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "parentEventId": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Material": {
+            "type": "object",
+            "properties": {
+              "typeUri": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Memory": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "candidate, fact, decision"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Report": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "FORMAT_UNSPECIFIED",
+                  "FORMAT_JSON",
+                  "FORMAT_SARIF",
+                  "FORMAT_JUNIT_XML",
+                  "FORMAT_LCOV"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "Sbom": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "FORMAT_UNSPECIFIED",
+                  "FORMAT_SPDX_JSON",
+                  "FORMAT_CYCLONEDX_JSON"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "Profile": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "FORMAT_UNSPECIFIED",
+                  "FORMAT_PPROF",
+                  "FORMAT_SPEEDSCOPE",
+                  "FORMAT_CHROME_TRACE"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.RecallService/ListContextRecords",
+      "_service": "ingest",
+      "_write": false
+    },
+    {
+      "name": "cloud_list_repository_files",
+      "description": "List published snapshot files or inspect an unfinished backfill's per-file failures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "inspect an unfinished run, including per-file failures"
+          },
+          "scope": {
+            "$ref": "#/$defs/SearchScopeParams"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "description": "empty selects published head"
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "ListRepositoryFilesRequest": {
+            "type": "object",
+            "properties": {
+              "runId": {
+                "type": "string",
+                "description": "inspect an unfinished run, including per-file failures"
+              },
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "repository": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string",
+                "description": "empty selects published head"
+              },
+              "pageToken": {
+                "type": "string"
+              },
+              "pageSize": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.RecallService/ListRepositoryFiles",
+      "_service": "ingest",
+      "_write": false
+    },
+    {
+      "name": "cloud_get_repository_file",
+      "description": "Read a repository file from a published snapshot; --output downloads verified original bytes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/$defs/SearchScopeParams"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "GetRepositoryFileRequest": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "repository": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "length": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.RecallService/GetRepositoryFile",
+      "_service": "ingest",
+      "_write": false
+    },
+    {
+      "name": "cloud_promote_memory",
+      "description": "Promote reviewed evidence into an immutable fact or decision in the same authorized scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "$ref": "#/$defs/IngestRecord",
+            "description": "fact or decision, with immutable evidence references"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "PromoteMemoryRequest": {
+            "type": "object",
+            "properties": {
+              "record": {
+                "$ref": "#/$defs/IngestRecord",
+                "description": "fact or decision, with immutable evidence references"
+              }
+            },
+            "additionalProperties": false
+          },
+          "IngestRecord": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "scope": {
+                "$ref": "#/$defs/SearchScopeParams"
+              },
+              "type": {
+                "$ref": "#/$defs/IngestTypeParams"
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "provenance": {
+                "$ref": "#/$defs/IngestProvenanceParams"
+              },
+              "content": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "embedding": {
+                "$ref": "#/$defs/IngestEmbeddingParams"
+              }
+            },
+            "additionalProperties": false
+          },
+          "SearchScopeParams": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "KIND_UNSPECIFIED",
+                  "KIND_PUBLIC",
+                  "KIND_ORG",
+                  "KIND_PROJECT",
+                  "KIND_USER"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "description": "Required only for PROJECT, checked against server-owned project grants."
+              }
+            },
+            "additionalProperties": false
+          },
+          "IngestTypeParams": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/Code"
+              },
+              "document": {
+                "$ref": "#/$defs/Document"
+              },
+              "instructions": {
+                "$ref": "#/$defs/Instructions"
+              },
+              "trajectory": {
+                "$ref": "#/$defs/Trajectory"
+              },
+              "material": {
+                "$ref": "#/$defs/Material"
+              },
+              "memory": {
+                "$ref": "#/$defs/Memory"
+              },
+              "report": {
+                "$ref": "#/$defs/Report"
+              },
+              "sbom": {
+                "$ref": "#/$defs/Sbom"
+              },
+              "profile": {
+                "$ref": "#/$defs/Profile"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Code": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string"
+              },
+              "symbols": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Document": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Instructions": {
+            "type": "object",
+            "properties": {
+              "agent": {
+                "type": "string",
+                "enum": [
+                  "AGENT_UNSPECIFIED",
+                  "AGENT_ALL",
+                  "AGENT_CODEX",
+                  "AGENT_CLAUDE",
+                  "AGENT_GEMINI"
+                ]
+              },
+              "appliesToDirectory": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Trajectory": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_UNSPECIFIED",
+                  "SOURCE_CODEX",
+                  "SOURCE_CLAUDE",
+                  "SOURCE_TERMINAL",
+                  "SOURCE_OTHER"
+                ]
+              },
+              "sessionId": {
+                "type": "string"
+              },
+              "eventId": {
+                "type": "string"
+              },
+              "eventKind": {
+                "type": "string"
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "parentEventId": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Material": {
+            "type": "object",
+            "properties": {
+              "typeUri": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Memory": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "candidate, fact, decision"
+              }
+            },
+            "additionalProperties": false
+          },
+          "Report": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "FORMAT_UNSPECIFIED",
+                  "FORMAT_JSON",
+                  "FORMAT_SARIF",
+                  "FORMAT_JUNIT_XML",
+                  "FORMAT_LCOV"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "Sbom": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "FORMAT_UNSPECIFIED",
+                  "FORMAT_SPDX_JSON",
+                  "FORMAT_CYCLONEDX_JSON"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "Profile": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "FORMAT_UNSPECIFIED",
+                  "FORMAT_PPROF",
+                  "FORMAT_SPEEDSCOPE",
+                  "FORMAT_CHROME_TRACE"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "IngestProvenanceParams": {
+            "type": "object",
+            "properties": {
+              "sourceUri": {
+                "type": "string"
+              },
+              "repository": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Evidence"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "Evidence": {
+            "type": "object",
+            "properties": {
+              "recordId": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "IngestEmbeddingParams": {
+            "type": "object",
+            "properties": {
+              "profile": {
+                "type": "string",
+                "description": "text-ast-voyage4-1024-v1 or text-1536-v1"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.IngestService/PromoteMemory",
+      "_service": "ingest",
+      "_write": true
+    },
+    {
+      "name": "cloud_ingest_status",
+      "description": "Poll a job until indexed or failed before attempting canonical recall.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "GetIngestStatusRequest": {
+            "type": "object",
+            "properties": {
+              "jobId": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_route": "elide.cloud.v1.IngestService/GetIngestStatus",
+      "_service": "ingest",
+      "_write": false
+    }
+  ]
+}

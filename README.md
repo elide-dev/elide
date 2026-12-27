@@ -35,8 +35,8 @@
 
 ## Coding agent plugins
 
-This repository provides the Elide marketplace for Codex and Claude Code. The current plugin is a preview
-from [Elide 1.7.0-rc.4](https://github.com/elide-dev/elide/releases/tag/v1.7.0-rc.4).
+This repository provides the Elide marketplace for Codex and Claude Code. For Elide 1.7.0,
+use the commands below or choose a [versioned release archive](https://github.com/elide-dev/elide/releases).
 [Install Elide](https://elide.help/docs/installation) for local project tools and verify `elide --version`
 in the environment that starts your agent. Public documentation search works without the CLI.
 

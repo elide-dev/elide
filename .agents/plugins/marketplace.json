@@ -1,0 +1,20 @@
+{
+  "name": "elide",
+  "interface": {
+    "displayName": "Elide"
+  },
+  "plugins": [
+    {
+      "name": "elide",
+      "source": {
+        "source": "local",
+        "path": "./elide"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    }
+  ]
+}

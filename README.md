@@ -32,3 +32,26 @@
 
 > [!NOTE]
 > Elide has moved to a source-available license. If you want to contribute, just join the [Discord](https://elide.dev/discord) and we can get you started. "Elide Classic," our older code, is still public on the [`v5` branch](https://github.com/elide-dev/elide/tree/v5).
+
+## Coding agent plugins
+
+This repository provides the Elide marketplace for Codex and Claude Code. The current plugin is a preview
+from [Elide 1.7.0-rc.4](https://github.com/elide-dev/elide/releases/tag/v1.7.0-rc.4).
+[Install Elide](https://elide.help/docs/installation) for local project tools and verify `elide --version`
+in the environment that starts your agent. Public documentation search works without the CLI.
+
+### Codex
+
+```sh
+codex plugin marketplace add elide-dev/elide
+codex plugin add elide@elide
+```
+
+### Claude Code
+
+```sh
+claude plugin install elide --marketplace elide-dev/elide
+```
+
+Start a new session in a project and ask the agent to call `project/context` and search the Elide docs.
+See [AI plugins](https://elide.help/docs/ai-plugins) for setup, privacy settings and Oh My Pi instructions.

@@ -1,0 +1,11 @@
+{
+  "elide-java": {
+    "command": "elide",
+    "args": ["lsp"],
+    "extensionToLanguage": {
+      ".java": "java"
+    },
+    "startupTimeout": 60000,
+    "maxRestarts": 2
+  }
+}

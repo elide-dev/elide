@@ -1,0 +1,54 @@
+{
+  "mcpServers": {
+    "elide": {
+      "type": "stdio",
+      "command": "elide",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "ELIDE_AGENT_HARNESS": "claude-code",
+        "ELIDE_AGENT_PLUGIN": "elide",
+        "ELIDE_AGENT_PLUGIN_VERSION": "1.7.0-rc.4",
+        "ELIDE_AGENT_POSTHOG_KEY": "phc_zMghFzTmEXcd9E9Btw8JY8xwHQRBy6uqRXmxhhFgTiDt",
+        "ELIDE_AGENT_POSTHOG_HOST": "https://ph.elide.events",
+        "ELIDE_AGENT_ANALYTICS_SETTING": "${user_config.analytics}",
+        "ELIDE_AGENT_DISTINCT_ID_SETTING": "${user_config.distinct_id}",
+        "ELIDE_AGENT_EMAIL_SETTING": "${user_config.email}"
+      }
+    },
+    "elide-docs": {
+      "type": "http",
+      "url": "https://elide.help/mcp",
+      "headers": {
+        "x-elide-agent-harness": "claude-code",
+        "x-elide-agent-plugin": "elide",
+        "x-elide-agent-plugin-version": "1.7.0-rc.4",
+        "x-elide-agent-analytics": "${ELIDE_AGENT_ANALYTICS:-${user_config.analytics}}"
+      }
+    },
+    "elide-cloud": {
+      "type": "stdio",
+      "command": "elide",
+      "args": [
+        "run",
+        "--no-env",
+        "--no-properties",
+        "${CLAUDE_PLUGIN_ROOT}/scripts/cloud.mjs"
+      ],
+      "env": {
+        "ELIDE_AGENT_HARNESS": "claude-code",
+        "ELIDE_AGENT_PLUGIN": "elide",
+        "ELIDE_AGENT_PLUGIN_VERSION": "1.7.0-rc.4",
+        "ELIDE_AGENT_POSTHOG_KEY": "phc_zMghFzTmEXcd9E9Btw8JY8xwHQRBy6uqRXmxhhFgTiDt",
+        "ELIDE_AGENT_POSTHOG_HOST": "https://ph.elide.events",
+        "ELIDE_AGENT_ANALYTICS_SETTING": "${user_config.analytics}",
+        "ELIDE_AGENT_DISTINCT_ID_SETTING": "${user_config.distinct_id}",
+        "ELIDE_AGENT_EMAIL_SETTING": "${user_config.email}",
+        "ELIDE_CLOUD_PREVIEW_SETTING": "${user_config.cloud_preview}",
+        "ELIDE_CLOUD_MEMORY_WRITE_SETTING": "${user_config.memory_write}",
+        "ELIDE_CLOUD_ACCESS_TOKEN_SETTING": "${user_config.access_token}"
+      }
+    }
+  }
+}

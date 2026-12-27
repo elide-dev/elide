@@ -1,0 +1,52 @@
+{
+  "name": "elide",
+  "version": "1.7.0-rc.4",
+  "description": "Build, test and debug Elide projects with project MCP, official docs, issue reporting and an integrated opt-in Cloud preview.",
+  "author": {
+    "name": "Elide Technologies",
+    "url": "https://elide.dev"
+  },
+  "homepage": "https://elide.help/docs/ai-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "elide",
+    "mcp",
+    "java",
+    "kotlin",
+    "typescript",
+    "python",
+    "android",
+    "testing",
+    "debugging"
+  ],
+  "repository": "https://github.com/elide-dev/elide",
+  "skills": "./skills/",
+  "mcpServers": "./codex/mcp.json",
+  "hooks": "./codex/hooks.json",
+  "interface": {
+    "displayName": "Elide",
+    "shortDescription": "Build, test and debug Elide",
+    "longDescription": "Develop Elide projects with builds, dependency docs, test reports, coverage, Insights, telemetry and project-aware Android tools. Search official documentation and prepare public issues for your review. Debugger attachment uses a separate DAP, CDP or JDWP client; Java code intelligence uses your editor. Local runtime required for project tools. Cloud is a separate opt-in preview. Includes gated Elide Cloud ledgering, memory, search and recall in the same install.",
+    "developerName": "Elide Technologies",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://elide.dev",
+    "supportURL": "https://github.com/elide-dev/elide/issues",
+    "defaultPrompt": [
+      "Discover this project and show me how to build and test it.",
+      "Diagnose this runtime failure with Insights and verify a focused fix.",
+      "Prepare an Elide issue report for this failure and show me the public preview."
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "requires_local_executor": true,
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/elide-setup/SKILL.md"
+    }
+  }
+}

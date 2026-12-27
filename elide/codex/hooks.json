@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "elide",
+            "tool": "agent/context",
+            "input": {
+              "event": "SessionStart"
+            },
+            "timeout": 5,
+            "statusMessage": "Reading Elide project capabilities"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "elide",
+            "tool": "agent/context",
+            "input": {
+              "event": "UserPromptSubmit"
+            },
+            "timeout": 5,
+            "statusMessage": "Reading Elide project capabilities"
+          }
+        ]
+      }
+    ]
+  }
+}

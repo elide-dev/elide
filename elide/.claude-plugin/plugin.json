@@ -1,0 +1,71 @@
+{
+  "name": "elide",
+  "version": "1.7.0-rc.4",
+  "description": "Build, test and debug Elide projects with project MCP, official docs, issue reporting and an integrated opt-in Cloud preview.",
+  "author": {
+    "name": "Elide Technologies",
+    "url": "https://elide.dev"
+  },
+  "homepage": "https://elide.help/docs/ai-plugins",
+  "license": "Apache-2.0",
+  "mcpServers": "./.mcp.json",
+  "channels": [
+    {
+      "server": "elide",
+      "displayName": "Elide build results"
+    }
+  ],
+  "repository": "https://github.com/elide-dev/elide",
+  "keywords": [
+    "elide",
+    "mcp",
+    "java",
+    "kotlin",
+    "typescript",
+    "python",
+    "android",
+    "testing",
+    "debugging"
+  ],
+  "lspServers": "./.lsp.json",
+  "icon": "./assets/icon.png",
+  "userConfig": {
+    "analytics": {
+      "type": "boolean",
+      "title": "Usage analytics",
+      "description": "Measure plugin adoption and tool success/failure without arguments, results, source or error messages. Environment settings take precedence.",
+      "default": true
+    },
+    "distinct_id": {
+      "type": "string",
+      "title": "Analytics user ID (optional)",
+      "description": "Your stable harness or account user ID. Leave empty for an anonymous installation ID.",
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "title": "Analytics email (optional)",
+      "description": "Associate plugin usage with this explicitly supplied email address.",
+      "default": ""
+    },
+    "cloud_preview": {
+      "type": "boolean",
+      "title": "Enable Cloud preview",
+      "description": "Opt into the Cloud preview, subject to the PostHog rollout flag and your credential scopes.",
+      "default": false
+    },
+    "memory_write": {
+      "type": "boolean",
+      "title": "Enable memory promotion",
+      "description": "Allow explicit promotion of reviewed facts/decisions, subject to rollout and server authorization.",
+      "default": false
+    },
+    "access_token": {
+      "type": "string",
+      "title": "Cloud access token",
+      "description": "An existing scoped Elide Cloud access token, kept in client configuration. Environment credentials take precedence.",
+      "sensitive": true,
+      "default": ""
+    }
+  }
+}

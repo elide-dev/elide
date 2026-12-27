@@ -1,0 +1,17 @@
+{
+  "name": "elide",
+  "metadata": {
+    "description": "Elide development tools and opt-in Cloud preview."
+  },
+  "owner": {
+    "name": "Elide Technologies"
+  },
+  "plugins": [
+    {
+      "name": "elide",
+      "source": "./elide",
+      "version": "1.7.0-rc.4",
+      "description": "Build, test and debug Elide projects with project MCP, official docs, issue reporting and an integrated opt-in Cloud preview."
+    }
+  ]
+}
